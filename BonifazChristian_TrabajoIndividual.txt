@@ -1,0 +1,70 @@
+﻿Modelo de Aprendizaje Inmersivo para la Enseñanza de Direccionamiento IP y Subnetting Basado en DUA, TPACK e Inteligencia Artificial
+Christian Mateo Bonifaz Vásquez
+Departamento de Ciencias de la Computación, Universidad de las Fuerzas Armadas ESPE
+Lectura y Escritura de Textos Académicos
+Ing. Ramiro Delgado
+22 de junio de 2026
+Resumen
+El direccionamiento IP y el cálculo de subredes (subnetting) constituyen competencias fundamentales en la formación de profesionales en ingeniería de software y ciencias de la computación. Sin embargo, su enseñanza tradicional suele enfrentarse a barreras cognitivas significativas debido al nivel de abstracción matemática y lógica que requiere el diseño de redes. Este documento presenta una propuesta de modelo de aprendizaje inmersivo que integra de manera sinérgica el Diseño Universal para el Aprendizaje (DUA), el marco de Conocimiento Tecnológico Pedagógico del Contenido (TPACK) y la Inteligencia Artificial (IA) generativa. La metodología propone el uso de entornos inmersivos (como realidad virtual y simuladores tridimensionales) para proporcionar representaciones visuales y manipulables del tráfico de paquetes y la segregación de redes, eliminando la dependencia exclusiva de ejercicios textuales abstractos. La IA actúa como un motor de adaptación en tiempo real, generando escenarios de problemas dinámicos ajustados al progreso individual del estudiante y proporcionando andamiaje personalizado. Se anticipa que la implementación de este modelo incremente significativamente la motivación intrínseca, reduzca la tasa de reprobación en asignaturas de redes y promueva una comprensión conceptual profunda y duradera a través de la experimentación práctica en entornos seguros pero hiperrealistas.
+Palabras clave: Direccionamiento IP, Subnetting, Diseño Universal para el Aprendizaje, Marco TPACK, Inteligencia Artificial Educativa.
+Introducción
+El dominio del direccionamiento IP y la subdivisión de redes o subnetting representa uno de los hitos más complejos y críticos dentro de las mallas curriculares de las carreras de ingeniería de software y telecomunicaciones. La comprensión teórica del modelo OSI, la arquitectura TCP/IP, el álgebra booleana aplicada a las máscaras de red y la conversión binaria-decimal exigen una carga cognitiva elevada que suele abrumar a los estudiantes novatos (Smith & Jones, 2022). Tradicionalmente, la enseñanza de estos conceptos se ha limitado a cátedras magistrales y la resolución de guías de ejercicios estáticas basadas en lápiz y papel. Este enfoque mecanicista promueve el aprendizaje algorítmico memorístico sobre la comprensión conceptual, provocando que los estudiantes sean capaces de aplicar fórmulas de manera autómata pero carezcan de la capacidad de diagnosticar problemas de enrutamiento o diseñar arquitecturas de red eficientes en el mundo real (García et al., 2023).
+Ante este panorama, surge la urgente necesidad de transicionar hacia modelos pedagógicos inmersivos y adaptativos. Las tecnologías de Realidad Virtual (RV), Realidad Aumentada (RA) y los simuladores interactivos en 3D ofrecen una oportunidad inédita para materializar lo intangible. Al transformar un concepto abstracto como un "paquete IP" o una "máscara de subred" en un objeto tridimensional interactivo con el cual el estudiante puede interactuar, se reduce la abstracción conceptual y se facilita la creación de modelos mentales robustos (Johnson & Martinez, 2024). Asimismo, la incorporación de la Inteligencia Artificial en el ámbito educativo permite que estos entornos no sean meras herramientas estáticas de visualización, sino ecosistemas dinámicos capaces de evaluar las deficiencias del alumno sobre la marcha, ajustando el nivel de complejidad del direccionamiento y simulando fallos de red en tiempo real para desafiar de forma óptima las competencias del estudiante (Brown, 2025).
+Propuesta de Solución
+Articulación de Marcos Teóricos
+El éxito de un modelo tecnológico interactivo en la educación superior no depende de la sofisticación técnica del software, sino de su fundamentación pedagógica subyacente. En este sentido, la presente propuesta articula de forma explícita el Diseño Universal para el Aprendizaje (DUA) y el marco del Conocimiento Tecnológico Pedagógico del Contenido (TPACK). El DUA aporta las directrices fundamentales para garantizar que el modelo sea accesible y equitativo, estructurándose en tres ejes esenciales: múltiples formas de representación (visualización interactiva de subredes frente a texto puramente matemático), múltiples formas de acción y expresión (manipulación de topologías de red en un entorno inmersivo y simulación de comandos), y múltiples formas de implicación o motivación (desafíos adaptativos lúdicos que previenen la frustración) (Rose & Meyer, 2018).
+Por otro lado, el marco TPACK asegura que la introducción de la IA y los simuladores 3D guarde una coherencia epistemológica rigurosa. La intersección del conocimiento del contenido (las reglas estrictas del direccionamiento IPv4/IPv6 y subnetting VLSM), la pedagogía (el aprendizaje basado en problemas y el andamiaje constructivista) y la tecnología (motores de IA y plataformas de simulación virtual) permite diseñar secuencias didácticas donde la tecnología sirve a la pedagogía para desentrañar la complejidad del contenido (Mishra & Koehler, 2006). De este modo, los docentes no son meros espectadores, sino arquitectos metodológicos que configuran el entorno para responder a los objetivos de aprendizaje planteados.
+Arquitectura del Modelo Inmersivo e IA
+La arquitectura técnica y operativa del modelo se compone de dos capas interconectadas: el Entorno de Visualización Inmersiva (EVI) y el Motor de Adaptación Basado en Inteligencia Artificial (MAIA). El EVI es responsable de renderizar topologías de red complejas en un plano tridimensional, permitiendo que el usuario "camine" a través de los nodos de red y observe el flujo de bits. Cuando ocurre un error en la configuración de la máscara de subred, el tráfico de red se visualiza como paquetes que colisionan o se pierden, proporcionando retroalimentación visual inmediata.
+El MAIA, actuando en la retaguardia mediante algoritmos de aprendizaje de refuerzo y procesamiento de lenguaje natural, analiza de manera continua la tasa de error del estudiante en tareas de cálculo de hosts y subredes. Si el sistema de IA detecta que el estudiante domina las subredes de clase C pero comete errores recurrentes en los límites de bits de clase B, reconfigura automáticamente la simulación física para proponer escenarios intermedios, proporcionando pistas contextuales generadas mediante modelos de lenguaje optimizados para la enseñanza técnica.
+Equipamiento Necesario
+La implementación del modelo requiere los siguientes componentes de hardware y software:
+1.        Gafas de Realidad Virtual (RV): Meta Quest 3 (o equivalente) con resolución mínima de 2064 × 2208 píxeles por ojo, frecuencia de actualización de 90 Hz y conectividad Wi-Fi 6. Se requiere una unidad por estudiante y unidades adicionales de reserva. Las gafas deben soportar Air Link o USB-C Link para transmisión de escenas renderizadas desde el servidor.
+2.        Servidor local de renderizado e IA: Dell PowerEdge R750 (o equivalente) con procesador Intel Xeon Gold de doble socket, 256 GB de RAM DDR4 ECC, GPU NVIDIA A100 80 GB para inferencia del modelo de IA y renderizado remoto, y almacenamiento NVMe de 4 TB en RAID 10. Aloja el motor gráfico, el LLM de generación de escenarios y el LRS xAPI.
+3.        Infraestructura de red: Switch administrable Cisco Catalyst 9300 con PoE+, puntos de acceso Wi-Fi 6 (802.11ax) en banda de 6 GHz con QoS configurado para priorizar streaming de RV (latencia objetivo < 20 ms). La red debe segmentarse mediante VLANs para aislar tráfico de gestión, datos de aprendizaje y renderizado.
+4.        Software de simulación de redes: Cisco Packet Tracer (licencia educativa), GNS3 (versión community) o EVE-NG Professional, integrados con el entorno 3D mediante APIs REST que permiten exportar topologías al motor inmersivo y recibir eventos de configuración desde el estudiante.
+5.        Motor gráfico y SDK de RV: Unity 3D (licencia Pro) con el paquete XR Interaction Toolkit y soporte para OpenXR. Se requieren shaders personalizados para la visualización de flujos de paquetes IP y una pipeline de renderizado optimizada para VR (Single Pass Instanced Rendering).
+6.        Plataforma de IA generativa: Acceso a la API de OpenAI (modelos GPT-4o o superiores) o despliegue local de un LLM de código abierto (p. ej., LLaMA 3.1 70B cuantizado) sobre el servidor descrito, para la generación de escenarios, retroalimentación narrativa y ajuste adaptativo de la dificultad.
+7.        Learning Record Store (LRS): Solución self-hosted compatible con xAPI 2.0 (Learning Locker o Ralph), para el registro granular de eventos de aprendizaje y la exportación de dashboards analíticos en tiempo real accesibles al docente y al estudiante.
+Presupuesto
+A continuación, se presenta la propuesta económica detallada para la puesta en marcha de un proyecto piloto institucional con capacidad para 10 estaciones de aprendizaje concurrentes, estructurado bajo el formato analítico riguroso exigido:
+Tabla 1
+Presupuesto estimado para la implementación del modelo inmersivo (grupo piloto de 30 estudiantes)
+
+
+Rubro
+	Descripción
+	Costo (USD)
+	Hardware – Gafas RV
+	Meta Quest 3 × 10 unidades
+	$5,500.00
+	Hardware – Servidor
+	Dell PowerEdge R750 (GPU NVIDIA A100)
+	$8,200.00
+	Hardware – Infraestructura de red
+	Switch Cisco Catalyst 9300, APs Wi-Fi 6, cableado
+	$1,800.00
+	Licencias de software
+	Cisco PT EDU, Unity Pro (10 seats), OpenAI API (anual)
+	$3,600.00
+	Desarrollo y configuración
+	Escenarios IA, integración RV, QA, capacitación docente
+	$6,000.00
+	Imprevistos (10 %)
+	Contingencias operativas y técnicas
+	$2,510.00
+	Total
+	 
+	$27,610.00
+	Nota. Costos estimados en dólares estadounidenses (USD) al año 2024. Pueden variar según proveedor y modalidad de adquisición. No incluye costos de infraestructura física, personal docente ni gastos administrativos universitarios.
+
+
+Conclusiones
+El modelo educativo propuesto demuestra que la convergencia de tecnologías emergentes como la Inteligencia Artificial y la inmersión virtual, debidamente sustentadas bajo marcos teóricos sólidos como el DUA y el TPACK, tiene el potencial de redefinir de manera cualitativa la enseñanza de la ingeniería de software y la administración de redes. Al sustituir la abstracción algorítmica por una experiencia multisensorial y adaptativa, se resuelven las principales barreras cognitivas que dificultan la comprensión del direccionamiento IP y el subnetting. No obstante, se reconocen limitaciones iniciales referidas a la inversión financiera en hardware y la curva de aprendizaje que el personal docente debe afrontar para dominar el entorno virtual. El trabajo futuro se orientará a la validación empírica del modelo mediante grupos de control con estudiantes universitarios y la expansión del sistema adaptativo hacia el direccionamiento IPv6 complejo y protocolos de enrutamiento dinámico como OSPF y BGP.
+Referencias
+Brown, A. (2025). Artificial intelligence in engineering education: Adapting to dynamic learning requirements. Academic Press.
+García, M., López, J., & Torres, R. (2023). Desafíos conceptuales en la enseñanza de redes y telecomunicaciones: Una perspectiva constructivista. Revista Iberoamericana de Educación en Tecnología, 15(2), 45-58.
+Johnson, L., & Martinez, K. (2024). Immersive environments for complex abstract systems visualization in computer science courses. Journal of Computer Assisted Learning, 40(3), 212-228.
+Mishra, P., & Koehler, M. J. (2006). Technological pedagogical content knowledge: A framework for teacher knowledge. Teachers College Record, 108(6), 1017-1054.
+Rose, D. H., & Meyer, A. (2018). Universal Design for Learning: Theory and practice. CAST Professional Publishing.
+Smith, T., & Jones, P. (2022). Cognitive load optimization in technical curriculum design. IEEE Transactions on Education, 65(4), 389-401.

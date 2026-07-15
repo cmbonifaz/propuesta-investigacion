@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAIA: Ecosistema Inmersivo de Aprendizaje de Direccionamiento IP</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Top Bar: LRS / xAPI Analytics Dashboard -->
+    <header class="top-bar">
+      <div class="brand-section">
+        <h1>MAIA</h1>
+        <div class="brand-subtitle">Plataforma Inmersiva de Direccionamiento IP &amp; Subnetting</div>
+      </div>
+      
+      <div class="lrs-stats">
+        <div class="stat-card">
+          <div class="stat-icon green"></div>
+          <div class="stat-info">
+            <span class="stat-label">Competencia IP</span>
+            <span class="stat-value" id="stat-competencia">0%</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon cyan"></div>
+          <div class="stat-info">
+            <span class="stat-label">Carga Cognitiva (DUA)</span>
+            <span class="stat-value" id="stat-carga">Baja (0%)</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"></div>
+          <div class="stat-info">
+            <span class="stat-label">Registros xAPI LRS</span>
+            <span class="stat-value" id="stat-xapi">0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <main class="main-grid">
+      
+      <!-- Left Panel: Simulator (EVI) & Calculator (DUA) -->
+      <div class="left-panel">
+        
+        <!-- Interactive Simulator (EVI) -->
+        <section class="simulator-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+              </svg>
+              Entorno de Visualización Inmersivo (EVI)
+            </h2>
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="btn-xs accept" id="btn-toggle-3d" onclick="toggle3DMode()" style="font-size: 0.7rem; padding: 0.25rem 0.5rem;">
+                Modo Holograma 3D
+              </button>
+              <button class="btn-xs skip" id="btn-show-vr" onclick="toggleVRMockup()" style="font-size: 0.7rem; padding: 0.25rem 0.5rem;">
+                Ver Concepto VR
+              </button>
+            </div>
+          </div>
+
+          <!-- Network Simulation Stage -->
+          <div class="network-stage">
+            <div class="grid-overlay"></div>
+            
+            <!-- Connection Lines SVG Layer -->
+            <svg class="connections-svg" id="net-connections" viewBox="0 0 800 400">
+              <!-- Line paths -->
+              <path id="path-pca-sw1" d="M 100 300 L 200 160" class="conn-line active" />
+              <path id="path-pcb-sw1" d="M 300 300 L 200 160" class="conn-line active" />
+              <path id="path-sw1-r1" d="M 200 160 L 400 50" class="conn-line active" />
+              <path id="path-pcc-sw2" d="M 700 300 L 600 160" class="conn-line active" />
+              <path id="path-sw2-r1" d="M 600 160 L 400 50" class="conn-line active" />
+
+              <!-- Animated Packet Circle -->
+              <circle id="sim-packet" r="8" cx="0" cy="0" fill="var(--accent-green)" style="display: none;">
+                <animateMotion id="packet-motion" dur="1.5s" repeatCount="1" fill="freeze" begin="indefinite" />
+              </circle>
+            </svg>
+
+            <!-- Network Nodes (HTML Overlay) -->
+            <div class="nodes-container">
+              <!-- Router -->
+              <div class="net-node router" id="node-r1" onclick="selectDevice('R1')">
+                <div class="node-icon-wrapper">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                  </svg>
+                </div>
+                <div class="node-label">Router-R1</div>
+                <div class="node-ip-badge" id="badge-r1">g0/0: .1 | g0/1: .129</div>
+              </div>
+
+              <!-- Switch 1 -->
+              <div class="net-node" id="node-sw1" style="cursor: default;">
+                <div class="node-icon-wrapper" style="border-color: var(--text-muted); box-shadow: none;">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/>
+                  </svg>
+                </div>
+                <div class="node-label">Switch-1</div>
+              </div>
+
+              <!-- Switch 2 -->
+              <div class="net-node" id="node-sw2" style="cursor: default;">
+                <div class="node-icon-wrapper" style="border-color: var(--text-muted); box-shadow: none;">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/>
+                  </svg>
+                </div>
+                <div class="node-label">Switch-2</div>
+              </div>
+
+              <!-- PC A -->
+              <div class="net-node" id="node-pca" onclick="selectDevice('PCA')">
+                <div class="node-icon-wrapper">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M22 18H2v-2h20v2zm-2-4H4V4h16v10z"/>
+                  </svg>
+                </div>
+                <div class="node-label">PC-A</div>
+                <div class="node-ip-badge" id="badge-pca">192.168.10.10</div>
+              </div>
+
+              <!-- PC B -->
+              <div class="net-node" id="node-pcb" onclick="selectDevice('PCB')">
+                <div class="node-icon-wrapper">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M22 18H2v-2h20v2zm-2-4H4V4h16v10z"/>
+                  </svg>
+                </div>
+                <div class="node-label">PC-B</div>
+                <div class="node-ip-badge" id="badge-pcb">192.168.10.20</div>
+              </div>
+
+              <!-- PC C -->
+              <div class="net-node" id="node-pcc" onclick="selectDevice('PCC')">
+                <div class="node-icon-wrapper">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M22 18H2v-2h20v2zm-2-4H4V4h16v10z"/>
+                  </svg>
+                </div>
+                <div class="node-label">PC-C</div>
+                <div class="node-ip-badge" id="badge-pcc">192.168.10.140</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Configuration & Ping Panels -->
+          <div class="simulator-controls">
+            <div class="control-group">
+              <label id="config-device-title">Configurar PC-A</label>
+              <div style="display: flex; gap: 0.5rem;">
+                <input type="text" id="config-ip" placeholder="Dirección IP" value="192.168.10.10">
+                <select id="config-cidr">
+                  <option value="24">/24 (255.255.255.0)</option>
+                  <option value="25" selected>/25 (255.255.255.128)</option>
+                  <option value="26">/26 (255.255.255.192)</option>
+                  <option value="27">/27 (255.255.255.224)</option>
+                  <option value="28">/28 (255.255.255.240)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-group" id="gateway-group">
+              <label>Gateway (Puerta de enlace)</label>
+              <input type="text" id="config-gw" placeholder="Gateway IP" value="192.168.10.1">
+            </div>
+
+            <!-- Custom config container for Router -->
+            <div class="control-group" id="router-config-group" style="display:none; grid-column: span 2;">
+              <label>Interfaces del Router R1</label>
+              <div style="display: flex; gap: 0.5rem;">
+                <div>
+                  <span style="font-size:0.65rem; color:var(--accent-cyan)">g0/0 IP:</span>
+                  <input type="text" id="config-r1-g0" value="192.168.10.1" style="width:130px;">
+                </div>
+                <div>
+                  <span style="font-size:0.65rem; color:var(--accent-purple)">g0/1 IP:</span>
+                  <input type="text" id="config-r1-g1" value="192.168.10.129" style="width:130px;">
+                </div>
+                <div>
+                  <span style="font-size:0.65rem; color:var(--text-muted)">Máscara común:</span>
+                  <select id="config-r1-cidr" style="width:160px;">
+                    <option value="24">/24 (255.255.255.0)</option>
+                    <option value="25" selected>/25 (255.255.255.128)</option>
+                    <option value="26">/26 (255.255.255.192)</option>
+                    <option value="27">/27 (255.255.255.224)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+              <button class="btn-primary" id="btn-save-config" onclick="saveConfiguration()">
+                Guardar
+              </button>
+              <button class="btn-primary" id="btn-ping" style="background: var(--bg-tertiary); border:1px solid var(--accent-cyan); box-shadow:none;" onclick="triggerPingTest()">
+                Hacer Ping
+              </button>
+            </div>
+          </div>
+
+          <!-- Simulation Notification Alerts -->
+          <div class="success-alert-box" id="success-alert">
+            <strong>Exito en Simulación:</strong> Paquete de ICMP entregado correctamente. MAIA ha registrado este evento en el LRS.
+          </div>
+          <div class="failure-alert-box" id="failure-alert">
+            <strong>Error de Red detectado:</strong> El paquete no pudo llegar al destino. Revisa la máscara o la puerta de enlace.
+          </div>
+        </section>
+
+        <!-- DUA Panel: Binary IP Calculator -->
+        <section class="subnet-calculator-card">
+          <h2 class="card-title" style="color: var(--accent-purple); font-size: 1rem; margin-bottom: 0.8rem;">
+            Calculadora y Representación Binaria (DUA)
+          </h2>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.8rem;">
+            Visualiza cómo se distribuyen los bits de Red (<span style="color: var(--accent-purple); font-weight:bold;">Púrpura</span>) y Host (<span style="color: var(--accent-cyan); font-weight:bold;">Cian</span>) en los octetos según el prefijo CIDR.
+          </p>
+
+          <div class="binary-grid">
+            <div class="octet-box">
+              <div class="octet-header">1er Octeto</div>
+              <div class="octet-decimal" id="dec-o1">192</div>
+              <div class="octet-binary" id="bin-o1">11000000</div>
+            </div>
+            <div class="octet-box">
+              <div class="octet-header">2do Octeto</div>
+              <div class="octet-decimal" id="dec-o2">168</div>
+              <div class="octet-binary" id="bin-o2">10101000</div>
+            </div>
+            <div class="octet-box">
+              <div class="octet-header">3er Octeto</div>
+              <div class="octet-decimal" id="dec-o3">10</div>
+              <div class="octet-binary" id="bin-o3">00001010</div>
+            </div>
+            <div class="octet-box">
+              <div class="octet-header">4to Octeto</div>
+              <div class="octet-decimal" id="dec-o4">10</div>
+              <div class="octet-binary" id="bin-o4">00001010</div>
+            </div>
+          </div>
+
+          <div class="subnet-summary-info">
+            <div class="summary-item">
+              <span class="summary-label">Dirección de Red</span>
+              <div class="summary-val" id="calc-net-id">192.168.10.0</div>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Hosts Válidos</span>
+              <div class="summary-val" id="calc-hosts-range">192.168.10.1 - 192.168.10.126</div>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Broadcast</span>
+              <div class="summary-val" id="calc-broadcast">192.168.10.127</div>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Máximo de Hosts</span>
+              <div class="summary-val" id="calc-max-hosts">126</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Panel: MAIA Chat & Interactive Pedagogical Guidance -->
+      <aside class="tutor-sidebar">
+        <div class="maia-header-status">
+          <div class="maia-avatar">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+          </div>
+          <div class="maia-status-info">
+            <span class="maia-status-title">MAIA Tutor</span>
+            <span class="maia-status-text">Motor Adaptativo Activo</span>
+          </div>
+        </div>
+
+        <!-- Active Pedagogical Challenge Box -->
+        <div class="challenge-box">
+          <div class="challenge-title">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+            </svg>
+            Desafío 1: Segmentación ESPE
+          </div>
+          <p class="challenge-desc" id="challenge-text">
+            El departamento de TI de la ESPE requiere subnetear la red 192.168.10.0/24. 
+            Se necesitan dos subredes de al menos 50 hosts. 
+            Configura PC-A (Subred 1) y PC-C (Subred 2) usando la máscara adecuada para que puedan comunicarse a través del Router R1.
+          </p>
+          <div class="challenge-actions">
+            <button class="btn-xs accept" onclick="verifyChallengeStatus()">Verificar Configuración</button>
+            <button class="btn-xs skip" onclick="loadNextChallenge()">Siguiente Reto</button>
+          </div>
+        </div>
+
+        <!-- Chat History -->
+        <div class="chat-container" id="chat-messages">
+          <div class="chat-bubble tutor">
+            <div class="chat-bubble-title">MAIA</div>
+            ¡Hola! Soy MAIA. Te ayudaré a comprender cómo el direccionamiento IP y las máscaras de red segmentan el tráfico físico. 
+            <br><br>
+            Prueba a presionar cualquier dispositivo para ver su configuración actual y cambiarla en el panel inferior.
+          </div>
+        </div>
+
+        <!-- Chat Input Bar -->
+        <div class="chat-input-bar">
+          <input type="text" id="chat-user-input" placeholder="Pregunta a MAIA sobre subnetting..." onkeypress="handleChatKey(event)">
+          <button class="btn-icon" onclick="sendChatMessage()">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- Modal for VR Concept Mockup -->
+  <div id="vr-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(8px);">
+    <div style="background: var(--bg-secondary); border: 2px solid var(--accent-purple); padding: 1.5rem; border-radius: 12px; max-width: 800px; width: 90%; box-shadow: var(--glow-purple); text-align: center; position: relative;">
+      <button onclick="toggleVRMockup()" style="position: absolute; top: 10px; right: 15px; background: transparent; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer;">&times;</button>
+      <h3 style="color: var(--accent-purple); margin-bottom: 0.8rem; font-family: var(--font-tech);">Concepto de EVI en Realidad Virtual (Unity 3D / Meta Quest 3)</h3>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">
+        Esta es la representación de tu propuesta para el Entorno de Visualización Inmersivo (EVI) en entornos 3D e inmersivos (como cascos de RV).
+      </p>
+      <img src="vr_concept.png" alt="Concepto EVI VR" style="width: 100%; max-height: 450px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); object-fit: cover;">
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
